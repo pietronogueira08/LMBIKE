@@ -57,10 +57,17 @@ body {
   cursor: pointer;
   text-decoration: none;
   transition: transform 200ms ease, box-shadow 200ms ease;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .btn-primary:hover {
   transform: scale(1.03);
   box-shadow: 0 0 24px rgba(255,107,26,0.4);
+}
+@media (max-width: 639px) {
+  .btn-primary { width: 100%; font-size: 17px; padding: 18px 32px; }
 }
 
 .btn-outline {
@@ -73,11 +80,15 @@ body {
   font-size: 14px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 11px 24px;
+  padding: 12px 24px;
   border-radius: 4px;
   cursor: pointer;
   text-decoration: none;
   transition: background 300ms ease, color 300ms ease;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 .btn-outline:hover { background: var(--lm-orange); color: #0A0A0A; }
 
@@ -105,9 +116,12 @@ body {
   background: var(--lm-dark);
   border: 1px solid var(--lm-border);
   border-radius: 10px;
-  padding: 32px 28px;
+  padding: 24px 20px;
   cursor: default;
   transition: border-color 300ms ease, background 300ms ease, transform 300ms ease;
+}
+@media (min-width: 768px) {
+  .service-card { padding: 32px 28px; }
 }
 .service-card:hover {
   border-color: var(--lm-orange);
@@ -120,9 +134,12 @@ body {
   background: var(--lm-surface);
   border: 1px solid var(--lm-border);
   border-radius: 10px;
-  padding: 32px 24px;
+  padding: 24px 16px;
   text-align: center;
   transition: transform 300ms ease, border-color 300ms ease;
+}
+@media (min-width: 768px) {
+  .metric-card { padding: 32px 24px; }
 }
 .metric-card:hover { transform: translateY(-3px); border-color: var(--lm-orange); }
 
@@ -142,10 +159,13 @@ body {
   background: var(--lm-dark);
   border: 1px solid var(--lm-border);
   border-radius: 10px;
-  padding: 36px 32px;
+  padding: 28px 22px;
   position: relative;
   overflow: hidden;
   transition: border-color 300ms ease, transform 300ms ease;
+}
+@media (min-width: 768px) {
+  .testimonial-card { padding: 36px 32px; }
 }
 .testimonial-card:hover { border-color: rgba(255,107,26,0.4); transform: translateY(-2px); }
 
@@ -155,17 +175,21 @@ body {
   position: absolute;
   inset: 0;
   background: linear-gradient(to top, rgba(10,10,10,0.95) 0%, transparent 55%);
-  opacity: 0;
+  opacity: 1; /* Always visible on mobile (touch devices) */
   transition: opacity 300ms ease;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  padding: 20px;
-  gap: 8px;
+  padding: 14px;
+  gap: 6px;
 }
-.product-card:hover .product-overlay { opacity: 1; }
-.product-card img { transition: transform 500ms ease; }
-.product-card:hover img { transform: scale(1.08); }
+@media (min-width: 1024px) {
+  /* On desktop, hide overlay until hover */
+  .product-overlay { opacity: 0; padding: 20px; gap: 8px; }
+  .product-card:hover .product-overlay { opacity: 1; }
+  .product-card img { transition: transform 500ms ease; }
+  .product-card:hover img { transform: scale(1.08); }
+}
 
 /* Link with animated underline */
 .link-arrow {
@@ -205,4 +229,14 @@ body {
   border-radius: 50%;
   pointer-events: none;
   filter: blur(80px);
+}
+
+/* Section spacing — tighter on mobile */
+@media (max-width: 767px) {
+  section { padding-top: 72px !important; padding-bottom: 72px !important; }
+}
+
+/* Safe area for notched phones */
+@supports (padding: max(0px)) {
+  body { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
 }

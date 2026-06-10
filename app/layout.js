@@ -7,6 +7,13 @@ export const metadata = {
   keywords: 'LM Bike, oficina MTB, mountain bike, manutenção bicicleta, Degredo, São João da Barra',
 }
 
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: '#0A0A0A',
+}
+
 export default function RootLayout({ children }) {
   return (
     <html lang="pt-BR">
